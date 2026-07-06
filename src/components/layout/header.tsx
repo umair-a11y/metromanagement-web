@@ -12,8 +12,23 @@ export function Header() {
             <span className="font-heading font-bold text-xl tracking-tight">METRO <span className="text-primary">MANAGEMENT</span></span>
           </Link>
           <nav className="flex items-center space-x-6 text-sm font-medium hidden md:flex">
-            <Link href="/townhouse-management" className="transition-colors hover:text-foreground/80 text-foreground/60">Townhouse Management</Link>
             <Link href="/services" className="transition-colors hover:text-foreground/80 text-foreground/60">Services</Link>
+            <div className="relative group">
+              <button className="flex items-center gap-1 transition-colors hover:text-foreground/80 text-foreground/60 focus:outline-none">
+                Communities
+                <svg className="h-4 w-4 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div className="absolute top-full left-0 mt-4 w-60 rounded-md border border-border bg-background shadow-md opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all">
+                {/* Invisible bridge to prevent hover loss */}
+                <div className="absolute -top-4 left-0 w-full h-4 bg-transparent" />
+                <div className="p-2 flex flex-col gap-1 text-sm font-normal">
+                  <Link href="/communities/high-rise" className="block p-2 hover:bg-muted rounded-sm transition-colors">High-Rise & Mid-Rise</Link>
+                  <Link href="/communities/townhouse" className="block p-2 hover:bg-muted rounded-sm transition-colors">Townhouse</Link>
+                  <Link href="/communities/low-rise-boutique" className="block p-2 hover:bg-muted rounded-sm transition-colors">Low-Rise & Boutique</Link>
+                  <Link href="/communities/commercial-mixed-use" className="block p-2 hover:bg-muted rounded-sm transition-colors">Commercial & Mixed-Use</Link>
+                </div>
+              </div>
+            </div>
             <Link href="/technology" className="transition-colors hover:text-foreground/80 text-foreground/60">Technology</Link>
             <Link href="/pricing" className="transition-colors hover:text-foreground/80 text-foreground/60">Pricing</Link>
             <Link href="/about" className="transition-colors hover:text-foreground/80 text-foreground/60">About</Link>

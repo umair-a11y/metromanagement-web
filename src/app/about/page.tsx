@@ -1,14 +1,29 @@
 import { ShieldCheck, CheckCircle2 } from "lucide-react";
-import Image from "next/image";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About Metro Management | Mississauga Condo Management",
+  description: "Metro Management is a Mississauga based, CMRAO licensed condominium management firm serving the GTA. Meet the licensed managers behind your community.",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://metromanagement.ca/" },
+    { "@type": "ListItem", "position": 2, "name": "About", "item": "https://metromanagement.ca/about" }
+  ]
+};
 
 export default function About() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <section className="bg-ink text-cream py-20 md:py-32">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl">
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight">
-              Metro Management
+              About Metro Management
             </h1>
             <p className="text-lg md:text-xl text-cream/80 leading-relaxed font-heading italic">
               Stability · Sustenance · Progression
@@ -23,10 +38,10 @@ export default function About() {
             
             <div className="space-y-6">
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Metro Management is a Mississauga based condominium management firm serving the GTA. The firm brings together licensed condominium managers with [X] years of combined experience and a modern operations platform, with a focus on townhouse and boutique communities. We are building a deliberately small portfolio so that every board works directly with senior people.
+                Metro Management is a Mississauga based condominium management firm serving the GTA. The firm is led by a General licensee with more than five years of condominium management experience and a modern operations platform. We are building a deliberately focused portfolio so that every board works directly with senior people.
               </p>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                Stability, sustenance, and progression are not just words on our card. They are the order of operations: stabilize the corporation&apos;s finances and records, sustain the community properly, and then help it move forward.
+                Stability, service, and progression are the order of operations: stabilize the corporation&apos;s finances and records, service the community properly, then help it move forward.
               </p>
             </div>
 
@@ -39,11 +54,7 @@ export default function About() {
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-                  <span className="text-lg text-foreground">Fidelity bond in place [VERIFY]</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="h-6 w-6 text-primary shrink-0 mt-0.5" />
-                  <span className="text-lg text-foreground">Insured [VERIFY E&O/CGL]</span>
+                  <span className="text-lg text-foreground">Fidelity and errors and omissions insurance in place [VERIFY]</span>
                 </li>
               </ul>
             </div>
@@ -69,8 +80,6 @@ export default function About() {
               <p className="text-primary font-medium mb-2">President</p>
               <p className="text-sm text-muted-foreground">Licence Class [VERIFY]</p>
             </div>
-
-            {/* Other team members to be added once VERIFY is done */}
             
           </div>
         </div>

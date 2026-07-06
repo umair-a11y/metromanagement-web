@@ -1,17 +1,143 @@
-import { Card, CardContent } from "@/components/ui/card";
-import { ShieldCheck } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Changing Condo Management Companies | Metro Management",
+  description: "Switching property managers is more routine than boards think. See the exact 90-day transition process, costs, and what to check in your current contract.",
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much notice does our corporation have to give?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "[Answer drafted after directors confirm the process.]"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will owners' pre-authorized payments break during a switch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "[Answer drafted after directors confirm the process.]"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a transition cost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "[Answer drafted after directors confirm the process.]"
+      }
+    }
+  ]
+};
 
 export default function Switching() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <section className="bg-ink text-cream py-20 md:py-32">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl">
             <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight">
-              Changing management companies, without the chaos
+              Changing condo management companies, without the chaos
             </h1>
             <p className="text-lg md:text-xl text-cream/80 leading-relaxed">
-              Boards put up with mediocre management for years because switching feels risky. It is more routine than you think. Here is exactly how a transition works when your corporation moves to Metro Management.
+              Boards put up with mediocre management for years because switching feels risky. It is more routine than you think. Here is exactly how a transition to Metro Management works.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 md:py-32 bg-background relative before:absolute before:inset-0 before:bg-[url('/grid.svg')] before:bg-center before:opacity-[0.03] before:pointer-events-none">
+        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8 relative z-10">
+          <div className="max-w-3xl mx-auto">
+            <div className="space-y-12">
+              
+              <div className="relative pl-8 md:pl-0">
+                <div className="hidden md:block absolute left-[39px] top-8 bottom-[-3rem] w-px bg-border" />
+                
+                <div className="md:flex gap-12 items-start relative">
+                  <div className="hidden md:flex flex-col items-center w-20 shrink-0">
+                    <div className="h-20 w-20 rounded-full bg-primary/10 border-4 border-background flex items-center justify-center text-primary font-heading font-bold text-xl z-10">
+                      00
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold mb-3">Before you decide.</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      We review your management agreement and tell you the notice period and any costs. No obligation.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative pl-8 md:pl-0">
+                <div className="hidden md:block absolute left-[39px] top-8 bottom-[-3rem] w-px bg-border" />
+                <div className="md:flex gap-12 items-start relative">
+                  <div className="hidden md:flex flex-col items-center w-20 shrink-0">
+                    <div className="h-20 w-20 rounded-full bg-muted border-4 border-background flex items-center justify-center text-foreground font-heading font-bold text-xl z-10">
+                      30
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold mb-3">Days 1 to 30.</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      Records, banking, vendor contracts, and keys transfer on a checklist we run with your outgoing firm. Owners get a clear introduction letter.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative pl-8 md:pl-0">
+                <div className="hidden md:block absolute left-[39px] top-8 bottom-[-3rem] w-px bg-border" />
+                <div className="md:flex gap-12 items-start relative">
+                  <div className="hidden md:flex flex-col items-center w-20 shrink-0">
+                    <div className="h-20 w-20 rounded-full bg-muted border-4 border-background flex items-center justify-center text-foreground font-heading font-bold text-xl z-10">
+                      60
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold mb-3">Days 30 to 60.</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      We audit what we received, flag gaps to the board, and set the reporting rhythm.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="relative pl-8 md:pl-0">
+                <div className="md:flex gap-12 items-start relative">
+                  <div className="hidden md:flex flex-col items-center w-20 shrink-0">
+                    <div className="h-20 w-20 rounded-full bg-muted border-4 border-background flex items-center justify-center text-foreground font-heading font-bold text-xl z-10">
+                      90
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="font-heading text-2xl font-bold mb-3">Days 60 to 90.</h3>
+                    <p className="text-lg text-muted-foreground leading-relaxed">
+                      First full board pack cycle, budget review, and a transition report so the board knows the handover is complete.
+                      <br /><span className="text-sm text-muted-foreground italic mt-2 block">[DIRECTOR APPROVAL: future-facing standard process; directors confirm they will run it.]</span>
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <section className="py-16 bg-muted/30 border-y border-border">
+        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8 text-center">
+          <div className="max-w-2xl mx-auto">
+            <h3 className="font-heading text-2xl font-bold mb-4">A clear exit.</h3>
+            <p className="text-lg text-muted-foreground leading-relaxed">
+              Your contract with us includes a clear exit too. If we ever stop earning the work, you should be able to leave without a fight. <span className="italic">[Confirm cancellation terms with directors.]</span>
             </p>
           </div>
         </div>
@@ -19,64 +145,22 @@ export default function Switching() {
 
       <section className="py-20 md:py-32 bg-background">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="max-w-4xl mx-auto space-y-12">
-            
-            <div className="relative pl-8 md:pl-0">
-              {/* Vertical line for desktop */}
-              <div className="hidden md:block absolute left-[50%] top-0 bottom-0 w-px bg-border/50 -translate-x-1/2"></div>
-              {/* Vertical line for mobile */}
-              <div className="md:hidden absolute left-0 top-0 bottom-0 w-px bg-border/50"></div>
-
-              <div className="space-y-12">
-                {/* Timeline Item 1 */}
-                <div className="relative md:w-1/2 md:pr-12 md:ml-0 md:text-right">
-                  <div className="absolute left-0 md:left-auto md:right-0 w-4 h-4 bg-primary rounded-full -translate-x-[21px] md:translate-x-[8px] top-1.5 border-4 border-background"></div>
-                  <h3 className="font-heading text-2xl font-bold mb-2">Before you decide.</h3>
-                  <p className="text-muted-foreground leading-relaxed text-lg">
-                    We review your management agreement and tell you the notice period and any costs. No obligation.
-                  </p>
-                </div>
-
-                {/* Timeline Item 2 */}
-                <div className="relative md:w-1/2 md:pl-12 md:ml-auto">
-                  <div className="absolute left-0 w-4 h-4 bg-primary rounded-full -translate-x-[21px] md:-translate-x-[8px] top-1.5 border-4 border-background"></div>
-                  <h3 className="font-heading text-2xl font-bold mb-2">Day 1 to 30.</h3>
-                  <p className="text-muted-foreground leading-relaxed text-lg">
-                    Records, banking, vendor contracts, and keys transfer on a checklist we run with your outgoing firm. Owners get a clear introduction letter.
-                  </p>
-                </div>
-
-                {/* Timeline Item 3 */}
-                <div className="relative md:w-1/2 md:pr-12 md:ml-0 md:text-right">
-                  <div className="absolute left-0 md:left-auto md:right-0 w-4 h-4 bg-primary rounded-full -translate-x-[21px] md:translate-x-[8px] top-1.5 border-4 border-background"></div>
-                  <h3 className="font-heading text-2xl font-bold mb-2">Day 30 to 60.</h3>
-                  <p className="text-muted-foreground leading-relaxed text-lg">
-                    We audit what we received, flag gaps to the board, and set the reporting rhythm.
-                  </p>
-                </div>
-
-                {/* Timeline Item 4 */}
-                <div className="relative md:w-1/2 md:pl-12 md:ml-auto">
-                  <div className="absolute left-0 w-4 h-4 bg-primary rounded-full -translate-x-[21px] md:-translate-x-[8px] top-1.5 border-4 border-background"></div>
-                  <h3 className="font-heading text-2xl font-bold mb-2">Day 60 to 90.</h3>
-                  <p className="text-muted-foreground leading-relaxed text-lg">
-                    First full board pack cycle, budget review, and a transition report so the board knows the handover is complete.
-                  </p>
-                </div>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-heading text-3xl font-bold mb-8">Frequently asked questions</h2>
+            <div className="space-y-8">
+              <div>
+                <h3 className="font-bold text-xl mb-2">How much notice does our corporation have to give?</h3>
+                <p className="text-muted-foreground">[Answers drafted after directors confirm the process.]</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-xl mb-2">Will owners&apos; pre-authorized payments break during a switch?</h3>
+                <p className="text-muted-foreground">[Answers drafted after directors confirm the process.]</p>
+              </div>
+              <div>
+                <h3 className="font-bold text-xl mb-2">What does a transition cost?</h3>
+                <p className="text-muted-foreground">[Answers drafted after directors confirm the process.]</p>
               </div>
             </div>
-
-            <Card className="mt-16 bg-primary/5 border-primary/20">
-              <CardContent className="p-8 flex flex-col md:flex-row gap-6 items-start md:items-center">
-                <ShieldCheck className="h-12 w-12 text-primary shrink-0" />
-                <div>
-                  <h3 className="font-heading text-xl font-bold mb-2">A clear exit strategy.</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    Your contract with us includes a clear exit too. If we ever stop earning the work, you should be able to leave without a fight. [Confirm exact cancellation terms with directors before publishing.]
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
           </div>
         </div>
       </section>

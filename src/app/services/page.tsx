@@ -1,9 +1,28 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ClipboardList, Calculator, Wrench, Users } from "lucide-react";
+import { FileText, Calculator, Wrench, Users } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Condominium Management Services | Metro Management",
+  description: "Full-service condo management: administration, financial reporting, maintenance, and board support. One fee, no surprise line items. Get a proposal in one business day.",
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Full-Service Condominium Management",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Metro Management"
+  },
+  "areaServed": "Greater Toronto Area",
+  "description": "Full-service condo management: administration, financial reporting, maintenance, and board support."
+};
 
 export default function Services() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <section className="bg-ink text-cream py-20 md:py-32">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl">
@@ -20,10 +39,11 @@ export default function Services() {
       <section className="py-20 md:py-32 bg-background">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <ClipboardList className="h-6 w-6 text-primary" />
+                  <FileText className="h-6 w-6 text-primary" />
                 </div>
                 <CardTitle className="font-heading text-2xl">Administration.</CardTitle>
               </CardHeader>
@@ -34,7 +54,7 @@ export default function Services() {
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <Calculator className="h-6 w-6 text-primary" />
@@ -43,12 +63,12 @@ export default function Services() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  Monthly statements your treasurer can read, budget preparation, reserve fund planning support, arrears follow-up that starts on day one instead of month three, and a clear audit trail. Corporation funds are held in the corporation&apos;s own accounts.
+                  Monthly statements your treasurer can read, budget preparation, reserve fund planning support, arrears follow-up that starts early, and a clear audit trail. Corporation funds are held in the corporation&apos;s own accounts. <span className="text-sm italic block mt-2">[VERIFY account language with directors.]</span>
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <Wrench className="h-6 w-6 text-primary" />
@@ -57,12 +77,12 @@ export default function Services() {
               </CardHeader>
               <CardContent>
                 <p className="text-muted-foreground leading-relaxed text-lg">
-                  Requests logged and tracked to closure, competitive quotes in writing, contractor performance reviewed, emergencies answered around the clock.
+                  Requests logged and tracked to closure, competitive quotes in writing, contractor performance reviewed, emergencies answered around the clock. <span className="text-sm italic block mt-2">[VERIFY 24/7 arrangement before claiming.]</span>
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                   <Users className="h-6 w-6 text-primary" />
@@ -75,6 +95,7 @@ export default function Services() {
                 </p>
               </CardContent>
             </Card>
+
           </div>
         </div>
       </section>

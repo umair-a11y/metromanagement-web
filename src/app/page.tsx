@@ -1,22 +1,51 @@
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Clock, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Condominium Management Company Toronto & GTA | Metro Management",
+  description: "Licensed, insured condominium management for high-rise, townhouse, and mixed-use communities across the GTA. See our response standards and sample board report.",
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://metromanagement.ca/" }
+  ]
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Condominium Management Services",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Metro Management"
+  },
+  "areaServed": "Greater Toronto Area",
+  "description": "Licensed, insured condominium management for high-rise, low-rise, townhouse, and mixed-use communities."
+};
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+
       {/* Hero Section */}
       <section className="bg-ink text-cream py-20 md:py-32 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary via-ink to-ink pointer-events-none" />
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight mb-6 text-white leading-tight">
-              Condominium management built for smaller communities.
+              Condominium management, done in the open.
             </h1>
             <p className="text-lg md:text-xl text-cream/80 mb-10 max-w-2xl leading-relaxed">
-              Metro Management serves townhouse and boutique condominium corporations across the GTA. Licensed managers, a modern back office, and reporting your board can actually read. No call centres. No getting lost behind a portfolio of towers.
+              Metro Management is a licensed, insured condominium management firm serving the GTA. High-rise, low-rise, townhouse, and mixed-use communities. Senior managers, a modern back office, and reporting your board can read without a translator.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link href="/request-a-proposal" className={cn(buttonVariants({ size: "lg" }), "text-base font-semibold")}>
@@ -36,7 +65,7 @@ export default function Home() {
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm font-medium text-foreground/80 text-center">
             <span className="flex items-center gap-2"><ShieldCheck className="h-4 w-4 text-primary" /> Licensed by the CMRAO (Licence #[VERIFY])</span>
             <span className="hidden md:inline">·</span>
-            <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> Fidelity bonded</span>
+            <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-primary" /> Fidelity and E&O insured</span>
             <span className="hidden md:inline">·</span>
             <span className="flex items-center gap-2">Based in Mississauga, serving the GTA</span>
             <span className="hidden md:inline">·</span>
@@ -45,81 +74,112 @@ export default function Home() {
         </div>
       </div>
 
-      {/* The Problem Section */}
+      {/* The Standard Section */}
       <section className="py-20 md:py-32 bg-background">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">Sound familiar?</h2>
+            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6">What your board should expect from its manager.</h2>
             <p className="text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Your property manager takes a week to answer email. The monthly report is a bank statement and nothing else. Fees go up and nobody can explain why. If your corporation has 40 townhouses instead of 400 suites, most management firms give you their newest manager and their slowest service. Metro Management was built around communities like yours instead.
+              A reply you do not have to chase. A monthly report that explains where the money went and why. A budget built with your reserve fund study, not around it. Vendors who compete for your work in writing. And a licence number you can look up. This is not a premium tier. It is the standard we hold ourselves to for every community we manage.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Communities Section */}
+      <section className="py-20 bg-muted/20 border-y border-border">
+        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
+          <h2 className="font-heading text-3xl font-bold mb-12 text-center">Communities we manage</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            <Card className="bg-background border-border/50 shadow-sm hover:border-primary/30 transition-colors flex flex-col h-full">
+              <CardHeader>
+                <CardTitle className="font-heading text-xl">High-rise and mid-rise.</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex flex-col justify-between">
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Elevators, HVAC plants, staff, and amenity operations, managed with the systems a vertical community needs.
+                </p>
+                <Link href="/communities/high-rise" className="text-primary font-medium hover:underline w-fit">
+                  Explore high-rise management &rarr;
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-background border-border/50 shadow-sm hover:border-primary/30 transition-colors flex flex-col h-full">
+              <CardHeader>
+                <CardTitle className="font-heading text-xl">Townhouse communities.</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex flex-col justify-between">
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Grounds, roofs, driveways, and water lines, where every contract is spread across fewer units and matters more.
+                </p>
+                <Link href="/communities/townhouse" className="text-primary font-medium hover:underline w-fit">
+                  Explore townhouse management &rarr;
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-background border-border/50 shadow-sm hover:border-primary/30 transition-colors flex flex-col h-full">
+              <CardHeader>
+                <CardTitle className="font-heading text-xl">Low-rise and boutique.</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex flex-col justify-between">
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Smaller corporations deserve senior attention, not the newest manager on the roster.
+                </p>
+                <Link href="/communities/low-rise-boutique" className="text-primary font-medium hover:underline w-fit">
+                  Explore boutique management &rarr;
+                </Link>
+              </CardContent>
+            </Card>
+
+            <Card className="bg-background border-border/50 shadow-sm hover:border-primary/30 transition-colors flex flex-col h-full">
+              <CardHeader>
+                <CardTitle className="font-heading text-xl">Commercial and mixed-use.</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1 flex flex-col justify-between">
+                <p className="text-muted-foreground leading-relaxed mb-6">
+                  Shared facilities and cost allocation handled with financial reporting your auditor will like.
+                </p>
+                <Link href="/communities/commercial-mixed-use" className="text-primary font-medium hover:underline w-fit">
+                  Explore mixed-use management &rarr;
+                </Link>
+              </CardContent>
+            </Card>
+
           </div>
         </div>
       </section>
 
       {/* Three Pillars Section */}
-      <section className="py-20 bg-muted/50">
+      <section className="py-20 md:py-32 bg-background">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="bg-background border-border/50 shadow-sm">
-              <CardHeader>
-                <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-                </div>
-                <CardTitle className="font-heading text-xl">Made for townhouse and boutique corps.</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed">
-                  We work with communities of roughly 20 to 150 units on purpose. Your board deals with a senior manager, not whoever was left over.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-background border-border/50 shadow-sm">
-              <CardHeader>
-                <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-                </div>
-                <CardTitle className="font-heading text-xl">A back office that runs on modern software.</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed">
-                  Arrears follow-up, maintenance requests, vendor quotes, and board reports are handled by systems our managers supervise, so nothing sits in an inbox. You see the status of everything.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="bg-background border-border/50 shadow-sm">
-              <CardHeader>
-                <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <svg className="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                </div>
-                <CardTitle className="font-heading text-xl">Proof, not promises.</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground leading-relaxed">
-                  Our licence, our bond, our response standards, and a sample of the monthly board pack are all on this site. Ask any other firm for the same before you sign with them.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-      </section>
-
-      {/* Honest Advantage Section */}
-      <section className="py-20 md:py-32 bg-ink text-cream relative">
-        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6 text-white">The advantage of a firm that is not stretched thin.</h2>
-            <p className="text-lg md:text-xl text-cream/80 leading-relaxed">
-              Large managers in the GTA carry hundreds of buildings per office. We are deliberately building a small portfolio, which means your community gets the attention those firms gave their clients twenty years ago, delivered with software they still do not use. Early boards also get something rare in this industry: real influence over how their service is set up.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div>
+              <h3 className="font-heading text-2xl font-bold mb-4">Senior attention, every community.</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                We are building a deliberately focused portfolio. Your board deals with experienced, licensed people who know your corporation by name, whatever its size.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-heading text-2xl font-bold mb-4">A back office that runs on modern software.</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Arrears follow-up, maintenance requests, vendor quotes, and board reports run on systems our managers supervise, so nothing sits in an inbox. You see the status of everything.
+              </p>
+            </div>
+            <div>
+              <h3 className="font-heading text-2xl font-bold mb-4">Proof, not promises.</h3>
+              <p className="text-muted-foreground leading-relaxed">
+                Our licence, our insurance, our response standard, and a sample of the monthly board pack are all on this site. Ask any firm you are comparing us with for the same.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Sample Board Pack Section */}
-      <section className="py-20 md:py-32 bg-background border-t border-border">
+      <section className="py-20 md:py-32 bg-muted/20 border-t border-border">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -152,7 +212,7 @@ export default function Home() {
           <div className="max-w-2xl mx-auto">
             <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6 text-white">Get a proposal your board can compare.</h2>
             <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 leading-relaxed">
-              Tell us about your community in three minutes. We reply within one business day with a real scope and fee, not a sales call.
+              Tell us about your community in three minutes. We reply within one business day with a real scope and a real fee.
             </p>
             <Link href="/request-a-proposal" className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "text-base font-semibold w-full sm:w-auto")}>
               Request a Proposal

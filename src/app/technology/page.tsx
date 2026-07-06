@@ -1,9 +1,26 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Monitor, FileCheck2, Cpu } from "lucide-react";
+import { MonitorPlay, FileText, CheckCircle2 } from "lucide-react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "What Your Board Sees | Metro Management Technology",
+  description: "Our back office runs on modern software with AI-assisted workflows supervised by licensed managers. See the live view and reports your board gets.",
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Condominium Management Technology",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Metro Management"
+  }
+};
 
 export default function Technology() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <section className="bg-ink text-cream py-20 md:py-32">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="max-w-3xl">
@@ -20,43 +37,43 @@ export default function Technology() {
       <section className="py-20 md:py-32 bg-background">
         <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Monitor className="h-6 w-6 text-primary" />
+                  <MonitorPlay className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle className="font-heading text-2xl">A live view of your community.</CardTitle>
+                <CardTitle className="font-heading text-xl">A live view of your community.</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  Maintenance requests, arrears status, and document access in one place for directors. [Platform Name TBD]
+                <p className="text-muted-foreground leading-relaxed">
+                  Maintenance requests, arrears status, and document access in one place for directors. <span className="text-sm italic block mt-2">[Name platform once stack is locked; VERIFY.]</span>
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <FileCheck2 className="h-6 w-6 text-primary" />
+                  <FileText className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle className="font-heading text-2xl">Reports written for humans.</CardTitle>
+                <CardTitle className="font-heading text-xl">Reports written for humans.</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  The monthly board pack summarizes money, maintenance, and decisions in plain language, with the detail attached behind it.
+                <p className="text-muted-foreground leading-relaxed">
+                  The monthly board pack summarizes money, maintenance, and decisions in plain language, with detail attached behind it.
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border/50 shadow-sm bg-muted/20">
+            <Card className="border-border/50 shadow-sm hover:border-primary/30 transition-colors">
               <CardHeader>
                 <div className="h-12 w-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
-                  <Cpu className="h-6 w-6 text-primary" />
+                  <CheckCircle2 className="h-6 w-6 text-primary" />
                 </div>
-                <CardTitle className="font-heading text-2xl">AI where it helps, people where it matters.</CardTitle>
+                <CardTitle className="font-heading text-xl">AI where it helps, people where it matters.</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-muted-foreground leading-relaxed text-lg">
+                <p className="text-muted-foreground leading-relaxed">
                   Software drafts, tracks, and reminds. Licensed managers review, decide, and sign. Every owner-facing message is approved by a person.
                 </p>
               </CardContent>
