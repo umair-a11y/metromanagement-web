@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Logo } from '@/components/layout/logo';
 
 export function Footer() {
   return (
@@ -6,7 +7,7 @@ export function Footer() {
       <div className="container max-w-screen-2xl mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-2">
-            <h3 className="font-heading font-bold text-lg mb-4 text-white">METRO <span className="text-primary">MANAGEMENT</span></h3>
+            <Logo className="mb-4 text-white" />
             <p className="text-cream/80 text-sm max-w-sm">
               Licensed, bonded condo management with a technology-run back office and full transparency. Built for townhouse and boutique communities in the GTA.
             </p>
@@ -14,7 +15,7 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4 text-white">Company</h4>
             <ul className="space-y-2 text-sm text-cream/80">
-              <li><Link href="/townhouse-management" className="hover:text-primary transition-colors">Townhouse Management</Link></li>
+              <li><Link href="/communities/townhouse" className="hover:text-primary transition-colors">Townhouse Management</Link></li>
               <li><Link href="/services" className="hover:text-primary transition-colors">Services</Link></li>
               <li><Link href="/technology" className="hover:text-primary transition-colors">Technology</Link></li>
               <li><Link href="/pricing" className="hover:text-primary transition-colors">Pricing</Link></li>

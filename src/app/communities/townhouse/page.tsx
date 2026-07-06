@@ -1,6 +1,5 @@
-import Link from "next/link";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { CommunityPageClient } from "@/components/community-page-client";
+import { Home } from "lucide-react";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -35,47 +34,22 @@ export default function Townhouse() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-
-      <section className="bg-ink text-cream py-20 md:py-32">
-        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="max-w-3xl">
-            <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6 text-white leading-tight">
-              Townhouse condominium management in the GTA
-            </h1>
-            <p className="text-lg md:text-xl text-cream/80 leading-relaxed">
-              Townhouse corporations manage different assets: grounds, roofs, fences, driveways, and water lines instead of elevators and HVAC plants. Costs spread across fewer units, so every contract matters more, and directors live next door to the owners they represent. We plan, contract, and report with those realities in mind.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 md:py-32 bg-background">
-        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div>
-              <h3 className="font-heading text-2xl font-bold mb-4">What your corporation gets.</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                A licensed condominium manager responsible for your community. Preventive maintenance planned around townhouse assets. Vendor quotes compared in writing. Arrears handled early. A monthly board pack in plain language. Annual budget prepared with your reserve fund study, not around it.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Band */}
-      <section className="py-24 bg-primary text-primary-foreground text-center">
-        <div className="container max-w-screen-xl mx-auto px-4 sm:px-8">
-          <div className="max-w-2xl mx-auto">
-            <h2 className="font-heading text-3xl md:text-4xl font-bold mb-6 text-white">Get a proposal your board can compare.</h2>
-            <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 leading-relaxed">
-              Tell us about your community in three minutes. We reply within one business day with a real scope and fee, not a sales call.
-            </p>
-            <Link href="/request-a-proposal" className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "text-base font-semibold w-full sm:w-auto")}>
-              Request a Proposal
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CommunityPageClient
+        title="Townhouse condominium management in the GTA"
+        heroDescription="Townhouse corporations manage different assets: grounds, roofs, fences, driveways, and water lines instead of elevators and HVAC plants. Costs spread across fewer units, so every contract matters more, and directors live next door to the owners they represent. We plan, contract, and report with those realities in mind."
+        contentTitle="What your corporation gets."
+        contentDescription="Townhouses have unique structural and logistical needs. Since the owner footprint is closer to the street and landscape, we structure vendor operations to keep visual standards immaculate while maintaining long-term asset reserves."
+        bgImage="/images/townhouse_gta.png"
+        icon={<Home className="h-4 w-4" />}
+        features={[
+          "A licensed condominium manager responsible for your community.",
+          "Preventive maintenance planned around townhouse assets.",
+          "Vendor quotes compared in writing.",
+          "Arrears handled early.",
+          "A monthly board pack in plain language.",
+          "Annual budget prepared with your reserve fund study, not around it."
+        ]}
+      />
     </>
   );
 }
